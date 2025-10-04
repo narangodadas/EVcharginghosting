@@ -19,7 +19,8 @@ namespace EVChargingAPI.Controllers
         [HttpPut("update/{nic}")]
         public async Task<IActionResult> UpdateUser(string nic, [FromBody] UserUpdateRequest request)
         {
-            var filter = Builders<User>.Filter.Eq(u => u.NIC, nic);
+            var filter = Builders<User>.Filter.Regex(u => u.NIC,
+             new MongoDB.Bson.BsonRegularExpression($"^{nic}$", "i"));
             var user = await _mongoDBService.Users.Find(filter).FirstOrDefaultAsync();
 
             if (user == null)
@@ -40,7 +41,9 @@ namespace EVChargingAPI.Controllers
         [HttpPut("deactivate/{nic}")]
         public async Task<IActionResult> DeactivateUser(string nic)
         {
-            var filter = Builders<User>.Filter.Eq(u => u.NIC, nic);
+            var filter = Builders<User>.Filter.Regex(u => u.NIC,
+                new MongoDB.Bson.BsonRegularExpression($"^{nic}$", "i"));
+
             var user = await _mongoDBService.Users.Find(filter).FirstOrDefaultAsync();
 
             if (user == null)
@@ -58,7 +61,8 @@ namespace EVChargingAPI.Controllers
         [HttpPut("reactivate/{nic}")]
         public async Task<IActionResult> ReactivateUser(string nic)
         {
-            var filter = Builders<User>.Filter.Eq(u => u.NIC, nic);
+           var filter = Builders<User>.Filter.Regex(u => u.NIC,
+                new MongoDB.Bson.BsonRegularExpression($"^{nic}$", "i"));
             var user = await _mongoDBService.Users.Find(filter).FirstOrDefaultAsync();
 
             if (user == null)
@@ -77,7 +81,8 @@ namespace EVChargingAPI.Controllers
         [HttpGet("check/{nic}")]
         public async Task<IActionResult> CheckUserExists(string nic)
         {
-            var filter = Builders<User>.Filter.Eq(u => u.NIC, nic);
+           var filter = Builders<User>.Filter.Regex(u => u.NIC,
+                new MongoDB.Bson.BsonRegularExpression($"^{nic}$", "i"));
             var user = await _mongoDBService.Users.Find(filter).FirstOrDefaultAsync();
             return Ok(new { exists = user != null });
         }
@@ -87,7 +92,8 @@ namespace EVChargingAPI.Controllers
         public async Task<IActionResult> RegisterUser([FromBody] User user)
         {
             // Check if user already exists
-            var filter = Builders<User>.Filter.Eq(u => u.NIC, user.NIC);
+           var filter = Builders<User>.Filter.Regex(u => u.NIC,
+                new MongoDB.Bson.BsonRegularExpression($"^{user.NIC}$", "i"));
             var existingUser = await _mongoDBService.Users.Find(filter).FirstOrDefaultAsync();
 
             if (existingUser != null)
@@ -104,8 +110,9 @@ namespace EVChargingAPI.Controllers
         [HttpPost("login")]
         public async Task<IActionResult> Login([FromBody] LoginRequest request)
         {
-            var filter = Builders<User>.Filter.Eq(u => u.NIC, request.NIC) &
-                         Builders<User>.Filter.Eq(u => u.Password, request.Password);
+            var filter = Builders<User>.Filter.Regex(u => u.NIC,
+                            new MongoDB.Bson.BsonRegularExpression($"^{request.NIC}$", "i"))
+                       & Builders<User>.Filter.Eq(u => u.Password, request.Password);
 
             var user = await _mongoDBService.Users.Find(filter).FirstOrDefaultAsync();
 

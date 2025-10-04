@@ -25,8 +25,7 @@ builder.Services.AddSingleton<IMongoDatabase>(provider =>
 });
 
 // Use different ports
-builder.WebHost.UseUrls("http://localhost:5001", "https://localhost:7001");
-
+builder.WebHost.UseUrls("http://0.0.0.0:5001", "https://0.0.0.0:7001");
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.

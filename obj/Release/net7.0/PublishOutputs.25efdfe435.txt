@@ -1,6 +1,11 @@
 C:\inetpub\wwwroot\EVChargingAPI\EVChargingAPI.exe
+C:\inetpub\wwwroot\EVChargingAPI\publish\web.config
 C:\inetpub\wwwroot\EVChargingAPI\appsettings.Development.json
 C:\inetpub\wwwroot\EVChargingAPI\appsettings.json
+C:\inetpub\wwwroot\EVChargingAPI\publish\appsettings.Development.json
+C:\inetpub\wwwroot\EVChargingAPI\publish\appsettings.json
+C:\inetpub\wwwroot\EVChargingAPI\publish\EVChargingAPI.deps.json
+C:\inetpub\wwwroot\EVChargingAPI\publish\EVChargingAPI.runtimeconfig.json
 C:\inetpub\wwwroot\EVChargingAPI\EVChargingAPI.dll
 C:\inetpub\wwwroot\EVChargingAPI\EVChargingAPI.deps.json
 C:\inetpub\wwwroot\EVChargingAPI\EVChargingAPI.runtimeconfig.json

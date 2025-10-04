@@ -37,3 +37,8 @@ C:\Users\Sahan\EVChargingAPI\obj\Release\net7.0\refint\EVChargingAPI.dll
 C:\Users\Sahan\EVChargingAPI\obj\Release\net7.0\EVChargingAPI.pdb
 C:\Users\Sahan\EVChargingAPI\obj\Release\net7.0\EVChargingAPI.genruntimeconfig.cache
 C:\Users\Sahan\EVChargingAPI\obj\Release\net7.0\ref\EVChargingAPI.dll
+C:\Users\Sahan\EVChargingAPI\bin\Release\net7.0\publish\web.config
+C:\Users\Sahan\EVChargingAPI\bin\Release\net7.0\publish\appsettings.Development.json
+C:\Users\Sahan\EVChargingAPI\bin\Release\net7.0\publish\appsettings.json
+C:\Users\Sahan\EVChargingAPI\bin\Release\net7.0\publish\EVChargingAPI.deps.json
+C:\Users\Sahan\EVChargingAPI\bin\Release\net7.0\publish\EVChargingAPI.runtimeconfig.json
